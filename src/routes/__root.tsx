@@ -117,8 +117,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <MallProvider>
+        <div className="min-h-screen bg-background">
+          <AppHeader />
+          <main className="mx-auto max-w-md px-4 pb-28 pt-4">
+            <Outlet />
+          </main>
+          <BottomNav />
+        </div>
+      </MallProvider>
     </QueryClientProvider>
   );
 }
