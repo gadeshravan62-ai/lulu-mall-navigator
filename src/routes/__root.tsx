@@ -9,6 +9,10 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { MallProvider } from "@/context/MallContext";
+import { BottomNav } from "@/components/BottomNav";
+import { AppHeader } from "@/components/AppHeader";
+
 
 function NotFoundComponent() {
   return (
@@ -72,11 +76,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "LuLu Mall Hyderabad — Smart Assistant" },
+      { name: "description", content: "Live parking, indoor navigation, bill validation and instant exit for LuLu Mall Hyderabad." },
+      { name: "author", content: "LuLu Mall" },
+      { property: "og:title", content: "LuLu Mall Hyderabad — Smart Assistant" },
+      { property: "og:description", content: "Live parking, indoor navigation, bill validation and instant exit." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
@@ -113,8 +117,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <MallProvider>
+        <div className="min-h-screen bg-background">
+          <AppHeader />
+          <main className="mx-auto max-w-md px-4 pb-28 pt-4">
+            <Outlet />
+          </main>
+          <BottomNav />
+        </div>
+      </MallProvider>
     </QueryClientProvider>
   );
 }
