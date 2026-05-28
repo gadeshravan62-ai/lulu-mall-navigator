@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { useMall, calcParkingFee } from "@/context/MallContext";
 import { CheckCircle2, CreditCard, Smartphone, Wallet, ArrowRight } from "lucide-react";
+import { BillScanner } from "@/components/BillScanner";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -125,6 +126,8 @@ function Checkout() {
           Slot {pinned?.slotId ?? "—"} · {elapsedMinutes} min · Bill ₹{billAmount}
         </div>
       </div>
+
+      <BillScanner />
 
       <div className="rounded-2xl border border-border bg-card p-4">
         <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
