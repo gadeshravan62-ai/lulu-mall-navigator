@@ -80,10 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Live parking, indoor navigation, bill validation and instant exit for LuLu Mall Hyderabad." },
       { name: "author", content: "LuLu Mall" },
       { property: "og:title", content: "LuLu Mall Hyderabad — Smart Assistant" },
-      { property: "og:description", content: "Live parking, indoor navigation, bill validation and instant exit." },
+      { property: "og:description", content: "Live parking, indoor navigation, bill validation and instant exit for LuLu Mall Hyderabad." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "LuLu Mall Hyderabad — Smart Assistant" },
+      { name: "twitter:description", content: "Live parking, indoor navigation, bill validation and instant exit for LuLu Mall Hyderabad." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/27eb440d-2e9c-4f70-b3c5-63dfcdfffd39/id-preview-424498a8--8ea34fa3-91b9-4688-9dc8-0812ebeefa98.lovable.app-1779876772418.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/27eb440d-2e9c-4f70-b3c5-63dfcdfffd39/id-preview-424498a8--8ea34fa3-91b9-4688-9dc8-0812ebeefa98.lovable.app-1779876772418.png" },
     ],
     links: [
       {
