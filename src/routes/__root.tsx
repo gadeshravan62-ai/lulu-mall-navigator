@@ -4,14 +4,19 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
+  useNavigate,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
 import { MallProvider } from "@/context/MallContext";
 import { BottomNav } from "@/components/BottomNav";
 import { AppHeader } from "@/components/AppHeader";
+import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { Loader2 } from "lucide-react";
 
 
 function NotFoundComponent() {
@@ -121,15 +126,58 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <MallProvider>
-        <div className="min-h-screen bg-background">
-          <AppHeader />
-          <main className="mx-auto max-w-md px-4 pb-28 pt-4">
-            <Outlet />
-          </main>
-          <BottomNav />
-        </div>
-      </MallProvider>
+      <AuthProvider>
+        <MallProvider>
+          <AuthGate />
+        </MallProvider>
+      </AuthProvider>
     </QueryClientProvider>
+  );
+}
+
+function AuthGate() {
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAuthRoute = pathname === "/auth";
+
+  useEffect(() => {
+    if (!loading && !user && !isAuthRoute) {
+      navigate({ to: "/auth", replace: true });
+    }
+  }, [loading, user, isAuthRoute, navigate]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (isAuthRoute) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Outlet />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <AppHeader />
+      <main className="mx-auto max-w-md px-4 pb-28 pt-4">
+        <Outlet />
+      </main>
+      <BottomNav />
+    </div>
   );
 }
