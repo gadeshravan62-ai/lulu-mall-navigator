@@ -9,7 +9,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import appCss from "../styles.css?url";
 import { MallProvider } from "@/context/MallContext";
@@ -139,15 +139,20 @@ function AuthGate() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [hydrated, setHydrated] = useState(false);
   const isAuthRoute = pathname === "/auth";
 
   useEffect(() => {
-    if (!loading && !user && !isAuthRoute) {
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (hydrated && !loading && !user && !isAuthRoute) {
       navigate({ to: "/auth", replace: true });
     }
-  }, [loading, user, isAuthRoute, navigate]);
+  }, [hydrated, loading, user, isAuthRoute, navigate]);
 
-  if (loading) {
+  if (!hydrated || loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <Loader2 className="h-6 w-6 animate-spin text-primary" />
