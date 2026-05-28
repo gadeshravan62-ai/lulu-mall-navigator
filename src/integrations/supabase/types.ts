@@ -14,7 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bill_uploads: {
+        Row: {
+          bill_amount: number
+          created_at: string
+          file_name: string | null
+          id: string
+          parking_minutes: number | null
+          parking_slot: string | null
+          raw_text: string | null
+          user_id: string
+        }
+        Insert: {
+          bill_amount?: number
+          created_at?: string
+          file_name?: string | null
+          id?: string
+          parking_minutes?: number | null
+          parking_slot?: string | null
+          raw_text?: string | null
+          user_id: string
+        }
+        Update: {
+          bill_amount?: number
+          created_at?: string
+          file_name?: string | null
+          id?: string
+          parking_minutes?: number | null
+          parking_slot?: string | null
+          raw_text?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string | null
+          id: string
+          updated_at: string
+          vehicle_plate: string | null
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string | null
+          id: string
+          updated_at?: string
+          vehicle_plate?: string | null
+        }
+        Update: {
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+          vehicle_plate?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
